@@ -362,7 +362,6 @@ def poll_updates():
     from http.server import BaseHTTPRequestHandler, HTTPServer
     import threading
 
-    # ساخت یک سرور وب ساده تا Render فکر کند ربات زنده است
     class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
         def do_GET(self):
             self.send_response(200)
@@ -370,15 +369,12 @@ def poll_updates():
             self.wfile.write(b"ZYRO Bot is running!")
 
     def run_server():
-        # Render پورت را از متغیر محیطی PORT می‌خواند
         port = int(os.environ.get("PORT", 10000))
         server = HTTPServer(('0.0.0.0', port), SimpleHTTPRequestHandler)
         server.serve_forever()
 
-    # اجرای سرور در پس‌زمینه (در یک نخ جداگانه)
     threading.Thread(target=run_server, daemon=True).start()
 
-    # اجرای ربات اصلی
     if TOKEN == "1573572129:OeDVCD63uD-HgH0621wwzQJc2VSW7PXZ-rQ":
         print("❌ لطفاً توکن ربات را وارد کنید!")
     else:
