@@ -357,13 +357,29 @@ def poll_updates():
         except Exception as e:
             print("خطای شبکه:", e)
             time.sleep(5)
+            if __name__ == "__main__":
+    import os
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import threading
 
-if __name__ == "__main__":
-    import staypresent
-    
-    # این خط به Render می‌گوید یک سرور وب روی پورت باز کن تا سرویس "زنده" بماند
-    # و هر ۴ دقیقه به خودش پینگ بزند تا از خوابیدن جلوگیری کند [citation:3][citation:14]
-    staypresent.cron("https://zyro-bot.onrender.com", interval=240)
-    
-    # اجرای کد اصلی ربات
-    staypresent.run("bot.py")
+    # ساخت یک سرور وب ساده تا Render فکر کند ربات زنده است
+    class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ZYRO Bot is running!")
+
+    def run_server():
+        port = int(os.environ.get("PORT", 10000))
+        server = HTTPServer(('0.0.0.0', port), SimpleHTTPRequestHandler)
+        server.serve_forever()
+
+    # اجرای سرور در پس‌زمینه
+    threading.Thread(target=run_server, daemon=True).start()
+
+    # اجرای ربات اصلی
+    if TOKEN == "YOUR_BOT_TOKEN_HERE":
+        print("❌ لطفاً توکن ربات را وارد کنید!")
+    else:
+        poll_updates()
+
