@@ -4,7 +4,7 @@ import sqlite3
 import random
 
 # --- تنظیمات اولیه ---
-TOKEN = "YOUR_BOT_TOKEN_HERE"  # توکن ربات خود را اینجا بگذارید
+TOKEN = "1573572129:OeDVCD63uD-HgH0621wwzQJc2VSW7PXZ-rQ"  # توکن ربات خود را اینجا بگذارید
 BASE_URL = f"https://tapi.bale.ai/bot{TOKEN}/"
 last_update_id = 0
 
