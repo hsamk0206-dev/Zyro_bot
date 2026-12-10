@@ -359,7 +359,11 @@ def poll_updates():
             time.sleep(5)
 
 if __name__ == "__main__":
-    if TOKEN == "YOUR_BOT_TOKEN_HERE":
-        print("❌ لطفاً توکن ربات را وارد کنید!")
-    else:
-        poll_updates()
+    import staypresent
+    
+    # این خط به Render می‌گوید یک سرور وب روی پورت باز کن تا سرویس "زنده" بماند
+    # و هر ۴ دقیقه به خودش پینگ بزند تا از خوابیدن جلوگیری کند [citation:3][citation:14]
+    staypresent.cron("https://zyro-bot.onrender.com", interval=240)
+    
+    # اجرای کد اصلی ربات
+    staypresent.run("bot.py")
