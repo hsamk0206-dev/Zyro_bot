@@ -2,6 +2,9 @@ import time
 import requests
 import sqlite3
 import random
+import os
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 # --- تنظیمات اولیه ---
 TOKEN = "1573572129:OeDVCD63uD-HgH0621wwzQJc2VSW7PXZ-rQ"  # توکن ربات خود را اینجا بگذارید
@@ -152,7 +155,7 @@ def handle_message(message):
         )
         send_message(chat_id, welcome_text, get_main_keyboard(), msg_id)
 
-    # --- راهنما (دقیقا طبق درخواست شما) ---
+    # --- راهنما ---
     elif text == "/help" or text == "راهنما" or text == "📖 راهنما":
         help_text = (
             "📖 **راهنمای ZYRO**\n\n"
@@ -356,25 +359,23 @@ def poll_updates():
                         handle_message(update["message"])
         except Exception as e:
             print("خطای شبکه:", e)
-            time.sleep(5)self.end_headers()
-        if __name__ == "__main__":
-    import os
-    from http.server import BaseHTTPRequestHandler, HTTPServer
-    import threading
+            time.sleep(5)
 
-    class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
-        def do_GET(self):
-            self.send_response(200)
-            self.end_headers()
-            self.wfile.write(b"ZYRO Bot is running!")
+# --- بخش اجرای وب سرور و ربات ---
+class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"ZYRO Bot is running!")
 
-    def run_server():
-        port = int(os.environ.get("PORT", 10000))
-        server = HTTPServer(('0.0.0.0', port), SimpleHTTPRequestHandler)
-        server.serve_forever()
+def run_server():
+    port = int(os.environ.get("PORT", 10000))
+    server = HTTPServer(('0.0.0.0', port), SimpleHTTPRequestHandler)
+    server.serve_forever()
 
+if __name__ == "__main__":
     threading.Thread(target=run_server, daemon=True).start()
-
+    
     if TOKEN == "1573572129:OeDVCD63uD-HgH0621wwzQJc2VSW7PXZ-rQ":
         print("❌ لطفاً توکن ربات را وارد کنید!")
     else:
